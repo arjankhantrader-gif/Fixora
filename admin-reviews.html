@@ -1,1 +1,89 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1830">
+<title>FIXORA | Review Management</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #0b1830;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid #c5a46d;
+  padding-bottom: 15px;
+}
+
+h1, h2 { color: #c5a46d; }
+
+.card {
+  background: #142642;
+  border: 1px solid #52627a;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+
+button {
+  padding: 12px 18px;
+  margin: 8px 5px 0 0;
+  border: 0;
+  border-radius: 7px;
+  background: #c5a46d;
+  color: #0b1830;
+  font-weight: bold;
+}
+
+.delete {
+  background: #b94b4b;
+  color: white;
+}
+
+#message { color: #ffd18a; }
+
+.stars {
+  color: #ffc75e;
+  font-size: 22px;
+}
+
+a { color: #c5a46d; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>FIXORA</h1>
+  <button id="logoutButton">LOGOUT</button>
+</header>
+
+<h2>Customer Review Management</h2>
+<p>Approve reviews before publishing them.</p>
+
+<p id="message">Checking admin access...</p>
+<div id="reviewList"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase.js"></script>
+<script src="js/reviews-admin.js"></script>
+
+</body>
+</html>
+
