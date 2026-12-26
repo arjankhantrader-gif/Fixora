@@ -10,6 +10,35 @@ function generateTrackingId() {
     .join("");
 }
 
+// ग्राहक की अनुमति से Location प्राप्त करें
+function getCustomerLocation() {
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) {
+      resolve(null);
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        resolve({
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+          accuracy: position.coords.accuracy
+        });
+      },
+      (error) => {
+        console.log("Location not available:", error.message);
+        resolve(null);
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 0
+      }
+    );
+  });
+}
+
 async function saveBooking(booking) {
   try {
     const trackingId = generateTrackingId();
@@ -27,10 +56,19 @@ async function saveBooking(booking) {
       service: booking.service,
       address: booking.address,
       problem: booking.problem,
+      location: booking.location
+        ? {
+            latitude: booking.location.latitude,
+            longitude: booking.location.longitude,
+            accuracy: booking.location.accuracy,
+            capturedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }
+        : null,
       status: "New",
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
 
+    // Tracking document में निजी Location सेव नहीं होगी
     batch.set(trackingRef, {
       service: booking.service,
       status: "New",
@@ -105,48 +143,82 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (submitButton) submitButton.disabled = true;
 
-    showMessage(
-      "Submitting your booking...",
-      "आपकी बुकिंग जमा हो रही है..."
-    );
-
-    const result = await saveBooking(booking);
-
-    if (result.success) {
-      const trackingId = result.trackingId;
-
+    try {
       showMessage(
-        "Booking successful! Your Tracking ID: " + trackingId,
-        "बुकिंग सफल! आपकी ट्रैकिंग आईडी: " + trackingId
+        "Please allow location access if you want to share your location...",
+        "लोकेशन साझा करने के लिए अनुमति दें..."
       );
 
-      const whatsapp = document.createElement("a");
+      // पहले ग्राहक की अनुमति से Location लें
+      booking.location = await getCustomerLocation();
 
-      whatsapp.href =
-        "https://wa.me/7900728170?text=" +
-        encodeURIComponent(
-          "Hello FIXORA, my booking is submitted. My Tracking ID is: " +
-          trackingId
+      showMessage(
+        "Submitting your booking...",
+        "आपकी बुकिंग जमा हो रही है..."
+      );
+
+      const result = await saveBooking(booking);
+
+      if (result.success) {
+        const trackingId = result.trackingId;
+
+        showMessage(
+          "Booking successful! Your Tracking ID: " + trackingId,
+          "बुकिंग सफल! आपकी ट्रैकिंग आईडी: " + trackingId
         );
 
-      whatsapp.target = "_blank";
-      whatsapp.rel = "noopener noreferrer";
-      whatsapp.textContent = isHindi()
-        ? " WhatsApp पर भेजें"
-        : " Send on WhatsApp";
+        if (booking.location) {
+          message.appendChild(document.createElement("br"));
+          const locationNote = document.createElement("span");
+          locationNote.textContent = isHindi()
+            ? "Location सफलतापूर्वक साझा हो गई।"
+            : "Location shared successfully.";
+          message.appendChild(locationNote);
+        } else {
+          message.appendChild(document.createElement("br"));
+          const locationNote = document.createElement("span");
+          locationNote.textContent = isHindi()
+            ? "Location साझा नहीं हुई। Booking फिर भी जमा हो गई।"
+            : "Location not shared. Booking was still submitted.";
+          message.appendChild(locationNote);
+        }
 
-      message.appendChild(document.createElement("br"));
-      message.appendChild(whatsapp);
+        const whatsapp = document.createElement("a");
 
-      form.reset();
+        whatsapp.href =
+          "https://wa.me/7900728170?text=" +
+          encodeURIComponent(
+            "Hello FIXORA, my booking is submitted. My Tracking ID is: " +
+            trackingId
+          );
 
-    } else {
+        whatsapp.target = "_blank";
+        whatsapp.rel = "noopener noreferrer";
+        whatsapp.textContent = isHindi()
+          ? " WhatsApp पर भेजें"
+          : " Send on WhatsApp";
+
+        message.appendChild(document.createElement("br"));
+        message.appendChild(whatsapp);
+
+        form.reset();
+
+      } else {
+        showMessage(
+          "Booking failed. Please try again.",
+          "बुकिंग जमा नहीं हुई। कृपया दोबारा कोशिश करें।"
+        );
+      }
+
+    } catch (error) {
+      console.error(error);
       showMessage(
-        "Booking failed. Please try again.",
-        "बुकिंग जमा नहीं हुई। कृपया दोबारा कोशिश करें।"
+        "Something went wrong. Please try again.",
+        "कुछ गड़बड़ हुई। कृपया दोबारा कोशिश करें।"
       );
-    }
 
-    if (submitButton) submitButton.disabled = false;
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
   });
 });
