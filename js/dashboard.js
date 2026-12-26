@@ -22,9 +22,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     showMessage("Loading bookings...");
 
-    // Live updates whenever a booking changes
     unsubscribeBookings = db.collection("bookings")
       .onSnapshot((snapshot) => {
+
         bookingList.replaceChildren();
         totalBookings.textContent = snapshot.size;
 
@@ -51,17 +51,20 @@ document.addEventListener("DOMContentLoaded", () => {
           title.textContent = data.name || "Customer";
 
           const details = document.createElement("p");
+
           details.textContent =
             "Phone: " + (data.phone || "") +
             "\nService: " + (data.service || "") +
             "\nAddress: " + (data.address || "") +
             "\nProblem: " + (data.problem || "") +
+            "\nTracking ID: " + (data.trackingId || "Not available") +
             "\nStatus: " + (data.status || "New");
 
           details.style.whiteSpace = "pre-line";
 
           const date = document.createElement("p");
           const timestamp = data.createdAt?.toDate?.();
+
           date.textContent = timestamp
             ? "Date: " + timestamp.toLocaleString()
             : "Date: Not available";
@@ -81,50 +84,89 @@ document.addEventListener("DOMContentLoaded", () => {
           statusSelect.value = data.status || "New";
 
           statusSelect.addEventListener("change", async () => {
+            const newStatus = statusSelect.value;
+            const oldStatus = data.status || "New";
+
             statusSelect.disabled = true;
 
             try {
-              await db.collection("bookings").doc(doc.id).update({
-                status: statusSelect.value
-              });
+              const batch = db.batch();
+
+              // Update private booking
+              batch.update(
+                db.collection("bookings").doc(doc.id),
+                { status: newStatus }
+              );
+
+              // Update customer tracking record
+              if (data.trackingId) {
+                batch.update(
+                  db.collection("tracking").doc(data.trackingId),
+                  { status: newStatus }
+                );
+              }
+
+              await batch.commit();
+
+              alert("Booking status updated successfully.");
+
             } catch (error) {
-              console.error(error);
-              alert("Status update failed. Please try again.");
-              statusSelect.value = data.status || "New";
+              console.error("Status Update Error:", error);
+
+              alert(
+                "Status update failed. Please check Firebase Rules."
+              );
+
+              statusSelect.value = oldStatus;
             }
 
             statusSelect.disabled = false;
           });
 
           const whatsapp = document.createElement("a");
+
           whatsapp.textContent = "Contact on WhatsApp";
+
           whatsapp.href =
-            "https://wa.me/91" + encodeURIComponent(data.phone || "");
+            "https://wa.me/91" +
+            encodeURIComponent(data.phone || "");
+
           whatsapp.target = "_blank";
           whatsapp.rel = "noopener noreferrer";
 
-          card.append(title, details, date, statusLabel,
-                      statusSelect, document.createElement("br"),
-                      whatsapp);
+          card.append(
+            title,
+            details,
+            date,
+            statusLabel,
+            statusSelect,
+            document.createElement("br"),
+            whatsapp
+          );
 
           bookingList.appendChild(card);
         });
 
       }, (error) => {
         console.error("Booking Load Error:", error);
-        showMessage("Unable to load bookings. Check Firestore Rules.");
+        showMessage(
+          "Unable to load bookings. Check Firestore Rules."
+        );
       });
   });
 
   logoutButton.addEventListener("click", async () => {
     try {
-      if (unsubscribeBookings) unsubscribeBookings();
+      if (unsubscribeBookings) {
+        unsubscribeBookings();
+      }
+
       await auth.signOut();
       window.location.href = "admin.html";
+
     } catch (error) {
       console.error(error);
       alert("Logout failed.");
     }
   });
 });
-
