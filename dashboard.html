@@ -1,1 +1,124 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1830">
+  <title>FIXORA | Admin Dashboard</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #0b1830;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid #c5a46d;
+      padding-bottom: 18px;
+    }
+
+    h1 { color: #c5a46d; letter-spacing: 3px; }
+
+    button, select {
+      padding: 10px 14px;
+      border-radius: 7px;
+      border: 1px solid #c5a46d;
+      font-size: 14px;
+    }
+
+    button {
+      background: #c5a46d;
+      color: #0b1830;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    select {
+      background: #0b1830;
+      color: white;
+    }
+
+    .summary {
+      margin: 22px 0;
+      padding: 18px;
+      background: #142642;
+      border-radius: 12px;
+    }
+
+    .booking {
+      background: #142642;
+      border: 1px solid #40516b;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .booking h3 { color: #c5a46d; }
+
+    .booking p { line-height: 1.6; }
+
+    .status-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 15px;
+    }
+
+    #bookingList { margin-top: 20px; }
+
+    #dashboardMessage {
+      color: #ffd18a;
+      margin-top: 20px;
+    }
+
+    a { color: #c5a46d; }
+
+    @media (max-width: 500px) {
+      body { padding: 14px; }
+      header { align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>FIXORA</h1>
+    <button id="logoutButton">LOGOUT</button>
+  </header>
+
+  <h2>Admin Dashboard</h2>
+  <p>Manage your customer repair bookings.</p>
+
+  <section class="summary">
+    <h3>Total Bookings: <span id="totalBookings">0</span></h3>
+  </section>
+
+  <h2>Customer Bookings</h2>
+
+  <div id="dashboardMessage">Loading bookings...</div>
+  <div id="bookingList"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <script src="js/firebase.js"></script>
+  <script src="js/dashboard.js"></script>
+
+</body>
+</html>
+
