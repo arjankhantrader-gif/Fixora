@@ -6,105 +6,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b35">
 <title>My Booking | FIXORA</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#101b35;
-  color:#fff;
-}
-header{
-  padding:20px;
-  text-align:center;
-  border-bottom:1px solid #c5a46d;
-}
-.logo{
-  color:#c5a46d;
-  font-size:28px;
-  font-weight:bold;
-  letter-spacing:3px;
-}
-.container{
-  max-width:500px;
-  margin:35px auto;
-  padding:25px;
-}
-.card{
-  background:#192744;
-  border:1px solid #c5a46d;
-  border-radius:15px;
-  padding:25px;
-}
-h2{color:#c5a46d;text-align:center}
+body{margin:0;font-family:Arial;background:#101b35;color:white}
+header{text-align:center;padding:20px;border-bottom:1px solid #c5a46d}
+.logo{font-size:28px;color:#c5a46d;font-weight:bold;letter-spacing:3px}
+.container{max-width:500px;margin:35px auto;padding:20px}
+.card{background:#192744;border:1px solid #c5a46d;border-radius:15px;padding:25px}
+h2{text-align:center;color:#c5a46d}
 p{color:#ddd;line-height:1.6}
-input{
-  width:100%;
-  padding:14px;
-  margin:10px 0;
-  border-radius:8px;
-  border:1px solid #c5a46d;
-  background:#fff;
-  font-size:16px;
-}
-button{
-  width:100%;
-  padding:14px;
-  margin-top:12px;
-  background:#c5a46d;
-  color:#101b35;
-  border:0;
-  border-radius:8px;
-  font-size:16px;
-  font-weight:bold;
-}
+input{width:100%;padding:14px;margin:10px 0;border-radius:8px;border:1px solid #c5a46d;font-size:16px}
+button{width:100%;padding:14px;margin-top:12px;background:#c5a46d;color:#101b35;border:0;border-radius:8px;font-size:16px;font-weight:bold}
 button:disabled{opacity:.5}
 #message{color:#f3cf8b;text-align:center}
-.booking{
-  background:#243654;
-  padding:15px;
-  border-radius:10px;
-  margin-top:15px;
-  line-height:1.8;
-  overflow-wrap:anywhere;
-}
+.booking{background:#243654;padding:15px;border-radius:10px;margin-top:15px;line-height:1.8;overflow-wrap:anywhere}
 .status{color:#f3cf8b;font-weight:bold}
 a{color:#c5a46d}
 .hidden{display:none}
 </style>
 </head>
-
 <body>
+
 <header>
-  <div class="logo">FIXORA</div>
-  <p>Repair. Restore. Relax.</p>
+<div class="logo">FIXORA</div>
+<p>Repair. Restore. Relax.</p>
 </header>
 
 <div class="container">
 <div class="card">
-
 <h2>My Booking</h2>
 <p>Enter your registered mobile number to check your booking.</p>
 
 <label>Mobile Number</label>
 <input id="phone" type="tel" maxlength="10"
-placeholder="10-digit mobile number">
+inputmode="numeric" placeholder="10-digit mobile number">
 
 <div id="recaptcha-container"></div>
-
 <button id="sendOtp">Send OTP</button>
 
 <div id="otpSection" class="hidden">
-  <label>Enter OTP</label>
-  <input id="otp" type="text" inputmode="numeric"
-  maxlength="6" placeholder="Enter 6-digit OTP">
-  <button id="verifyOtp">Verify OTP & View Booking</button>
+<label>Enter OTP</label>
+<input id="otp" type="text" inputmode="numeric"
+maxlength="6" placeholder="Enter 6-digit OTP">
+<button id="verifyOtp">Verify OTP & View Booking</button>
 </div>
 
 <p id="message"></p>
 <div id="bookingResults"></div>
-
 </div>
 
 <p style="text-align:center">
@@ -126,8 +74,10 @@ const otpInput = document.getElementById("otp");
 const message = document.getElementById("message");
 const results = document.getElementById("bookingResults");
 const otpSection = document.getElementById("otpSection");
+const sendButton = document.getElementById("sendOtp");
+const verifyButton = document.getElementById("verifyOtp");
 
-document.getElementById("sendOtp").addEventListener("click", async () => {
+sendButton.addEventListener("click", async () => {
   const phone = phoneInput.value.trim();
 
   if (!/^[0-9]{10}$/.test(phone)) {
@@ -136,6 +86,7 @@ document.getElementById("sendOtp").addEventListener("click", async () => {
   }
 
   try {
+    sendButton.disabled = true;
     message.textContent = "Sending OTP...";
 
     if (!recaptchaVerifier) {
@@ -157,34 +108,41 @@ document.getElementById("sendOtp").addEventListener("click", async () => {
   } catch (error) {
     console.error(error);
     message.textContent = error.message;
+    sendButton.disabled = false;
   }
 });
 
-document.getElementById("verifyOtp").addEventListener("click", async () => {
+verifyButton.addEventListener("click", async () => {
   const code = otpInput.value.trim();
 
-  if (!/^[0-9]{6}$/.test(code)) {
-    message.textContent = "Enter the 6-digit OTP.";
+  if (!confirmationResult || !/^[0-9]{6}$/.test(code)) {
+    message.textContent = "Enter the correct 6-digit OTP.";
     return;
   }
 
   try {
+    verifyButton.disabled = true;
     message.textContent = "Verifying OTP...";
 
     await confirmationResult.confirm(code);
 
-    message.textContent = "OTP verified. Loading your bookings...";
+    message.textContent = "OTP verified. Loading bookings...";
 
-    const phone = phoneInput.value.trim();
+    const verifiedPhone = auth.currentUser.phoneNumber;
+
+    if (verifiedPhone !== "+91" + phoneInput.value.trim()) {
+      throw new Error("Verified mobile number does not match.");
+    }
 
     const snapshot = await db.collection("bookings")
-      .where("phone", "==", phone)
+      .where("phoneE164", "==", verifiedPhone)
       .get();
 
     results.innerHTML = "";
 
     if (snapshot.empty) {
-      message.textContent = "No booking found for this mobile number.";
+      message.textContent =
+        "No booking found. Please check your mobile number.";
       return;
     }
 
@@ -192,7 +150,6 @@ document.getElementById("verifyOtp").addEventListener("click", async () => {
 
     snapshot.forEach(doc => {
       const booking = doc.data();
-
       const card = document.createElement("div");
       card.className = "booking";
 
@@ -215,10 +172,11 @@ document.getElementById("verifyOtp").addEventListener("click", async () => {
 
   } catch (error) {
     console.error(error);
-    message.textContent = "OTP verification failed. Please try again.";
+    message.textContent = error.message || "OTP verification failed.";
+  } finally {
+    verifyButton.disabled = false;
   }
 });
 </script>
 </body>
 </html>
-
