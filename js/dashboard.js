@@ -69,6 +69,45 @@ document.addEventListener("DOMContentLoaded", () => {
             ? "Date: " + timestamp.toLocaleString()
             : "Date: Not available";
 
+          // CUSTOMER LOCATION
+          const locationTitle = document.createElement("p");
+          locationTitle.textContent = "Customer Location:";
+
+          const locationButton = document.createElement("a");
+
+          const location = data.location;
+
+          if (
+            location &&
+            Number.isFinite(location.latitude) &&
+            Number.isFinite(location.longitude) &&
+            location.latitude >= -90 &&
+            location.latitude <= 90 &&
+            location.longitude >= -180 &&
+            location.longitude <= 180
+          ) {
+            locationButton.textContent = "📍 View Location on Google Maps";
+
+            locationButton.href =
+              "https://www.google.com/maps?q=" +
+              location.latitude + "," + location.longitude;
+
+            locationButton.target = "_blank";
+            locationButton.rel = "noopener noreferrer";
+
+          } else {
+            locationButton.textContent = "Location Not Available";
+            locationButton.href = "#";
+            locationButton.style.color = "#c5a46d";
+
+            locationButton.addEventListener("click", (event) => {
+              event.preventDefault();
+              alert(
+                "Customer location is not available. Customer may have denied location permission or this is an older booking."
+              );
+            });
+          }
+
           const statusLabel = document.createElement("label");
           statusLabel.textContent = "Update Status: ";
 
@@ -92,13 +131,11 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
               const batch = db.batch();
 
-              // Update private booking
               batch.update(
                 db.collection("bookings").doc(doc.id),
                 { status: newStatus }
               );
 
-              // Update customer tracking record
               if (data.trackingId) {
                 batch.update(
                   db.collection("tracking").doc(data.trackingId),
@@ -138,6 +175,9 @@ document.addEventListener("DOMContentLoaded", () => {
             title,
             details,
             date,
+            locationTitle,
+            locationButton,
+            document.createElement("br"),
             statusLabel,
             statusSelect,
             document.createElement("br"),
