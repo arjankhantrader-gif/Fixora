@@ -2,181 +2,246 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101b35">
-<title>My Booking | FIXORA</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#101b35;color:white}
-header{text-align:center;padding:20px;border-bottom:1px solid #c5a46d}
-.logo{font-size:28px;color:#c5a46d;font-weight:bold;letter-spacing:3px}
-.container{max-width:500px;margin:35px auto;padding:20px}
-.card{background:#192744;border:1px solid #c5a46d;border-radius:15px;padding:25px}
-h2{text-align:center;color:#c5a46d}
-p{color:#ddd;line-height:1.6}
-input{width:100%;padding:14px;margin:10px 0;border-radius:8px;border:1px solid #c5a46d;font-size:16px}
-button{width:100%;padding:14px;margin-top:12px;background:#c5a46d;color:#101b35;border:0;border-radius:8px;font-size:16px;font-weight:bold}
-button:disabled{opacity:.5}
-#message{color:#f3cf8b;text-align:center}
-.booking{background:#243654;padding:15px;border-radius:10px;margin-top:15px;line-height:1.8;overflow-wrap:anywhere}
-.status{color:#f3cf8b;font-weight:bold}
-a{color:#c5a46d}
-.hidden{display:none}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07152d">
+  <title>My Booking | FIXORA</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #07152d;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      background: #102443;
+      border: 1px solid #c5a46d;
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 12px 35px #0007;
+    }
+
+    h1 {
+      text-align: center;
+      color: #e3bd76;
+      margin-top: 0;
+      font-size: 30px;
+    }
+
+    p {
+      text-align: center;
+      color: #d5dbea;
+      line-height: 1.5;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      margin: 14px 0;
+      border-radius: 8px;
+      border: 1px solid #c5a46d;
+      background: #07152d;
+      color: white;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: #c5a46d;
+      color: #07152d;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+    }
+
+    #result {
+      display: none;
+      margin-top: 22px;
+      padding: 18px;
+      background: #07152d;
+      border-radius: 12px;
+      border: 1px solid #c5a46d;
+    }
+
+    .detail {
+      margin: 12px 0;
+      color: #fff;
+      overflow-wrap: anywhere;
+    }
+
+    .detail strong {
+      color: #e3bd76;
+    }
+
+    #status {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: #c5a46d;
+      color: #07152d;
+      font-weight: bold;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      color: #e3bd76;
+      margin-top: 22px;
+      text-decoration: none;
+    }
+  </style>
 </head>
+
 <body>
 
-<header>
-<div class="logo">FIXORA</div>
-<p>Repair. Restore. Relax.</p>
-</header>
+  <div class="container">
 
-<div class="container">
-<div class="card">
-<h2>My Booking</h2>
-<p>Enter your registered mobile number to check your booking.</p>
+    <h1>FIXORA</h1>
 
-<label>Mobile Number</label>
-<input id="phone" type="tel" maxlength="10"
-inputmode="numeric" placeholder="10-digit mobile number">
+    <p>My Booking – Track Your Service</p>
 
-<div id="recaptcha-container"></div>
-<button id="sendOtp">Send OTP</button>
+    <p>
+      Enter your Tracking ID to check your booking status.
+    </p>
 
-<div id="otpSection" class="hidden">
-<label>Enter OTP</label>
-<input id="otp" type="text" inputmode="numeric"
-maxlength="6" placeholder="Enter 6-digit OTP">
-<button id="verifyOtp">Verify OTP & View Booking</button>
-</div>
+    <input
+      type="text"
+      id="trackingInput"
+      placeholder="Enter Tracking ID"
+      maxlength="20"
+      autocomplete="off"
+    >
 
-<p id="message"></p>
-<div id="bookingResults"></div>
-</div>
+    <button id="trackButton">
+      Track My Booking
+    </button>
 
-<p style="text-align:center">
-<a href="index.html">← Back to Home</a>
-</p>
-</div>
+    <p id="message"></p>
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="js/firebase.js"></script>
+    <div id="result">
 
-<script>
-let confirmationResult = null;
-let recaptchaVerifier = null;
+      <div class="detail">
+        Service: <strong id="service"></strong>
+      </div>
 
-const phoneInput = document.getElementById("phone");
-const otpInput = document.getElementById("otp");
-const message = document.getElementById("message");
-const results = document.getElementById("bookingResults");
-const otpSection = document.getElementById("otpSection");
-const sendButton = document.getElementById("sendOtp");
-const verifyButton = document.getElementById("verifyOtp");
+      <div class="detail">
+        Status: <span id="status"></span>
+      </div>
 
-sendButton.addEventListener("click", async () => {
-  const phone = phoneInput.value.trim();
+    </div>
 
-  if (!/^[0-9]{10}$/.test(phone)) {
-    message.textContent = "Enter a valid 10-digit mobile number.";
-    return;
-  }
+    <a class="back" href="index.html">
+      ← Back to Home
+    </a>
 
-  try {
-    sendButton.disabled = true;
-    message.textContent = "Sending OTP...";
+  </div>
 
-    if (!recaptchaVerifier) {
-      recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
-        "recaptcha-container",
-        { size: "normal" }
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebase.js"></script>
+
+  <script>
+    const button = document.getElementById("trackButton");
+    const input = document.getElementById("trackingInput");
+    const message = document.getElementById("message");
+    const resultBox = document.getElementById("result");
+
+    function isHindi() {
+      return localStorage.getItem("fixoraLanguage") === "hi";
+    }
+
+    function showMessage(en, hi) {
+      message.textContent = isHindi() ? hi : en;
+    }
+
+    button.addEventListener("click", async function () {
+
+      const trackingId = input.value.trim();
+
+      resultBox.style.display = "none";
+
+      if (!/^[A-Za-z0-9]{20}$/.test(trackingId)) {
+        showMessage(
+          "Please enter a valid 20-character Tracking ID.",
+          "कृपया सही 20 अक्षरों की Tracking ID डालें।"
+        );
+        return;
+      }
+
+      button.disabled = true;
+
+      showMessage(
+        "Checking your booking...",
+        "आपकी बुकिंग चेक हो रही है..."
       );
-      await recaptchaVerifier.render();
-    }
 
-    confirmationResult = await auth.signInWithPhoneNumber(
-      "+91" + phone,
-      recaptchaVerifier
-    );
+      try {
+        const doc = await db
+          .collection("tracking")
+          .doc(trackingId)
+          .get();
 
-    otpSection.classList.remove("hidden");
-    message.textContent = "OTP sent. Please check your phone.";
+        if (!doc.exists) {
+          showMessage(
+            "Booking not found. Please check your Tracking ID.",
+            "बुकिंग नहीं मिली। कृपया Tracking ID दोबारा जाँचें।"
+          );
+          return;
+        }
 
-  } catch (error) {
-    console.error(error);
-    message.textContent = error.message;
-    sendButton.disabled = false;
-  }
-});
+        const data = doc.data();
 
-verifyButton.addEventListener("click", async () => {
-  const code = otpInput.value.trim();
+        document.getElementById("service").textContent =
+          data.service || "Service";
 
-  if (!confirmationResult || !/^[0-9]{6}$/.test(code)) {
-    message.textContent = "Enter the correct 6-digit OTP.";
-    return;
-  }
+        document.getElementById("status").textContent =
+          data.status || "New";
 
-  try {
-    verifyButton.disabled = true;
-    message.textContent = "Verifying OTP...";
+        resultBox.style.display = "block";
 
-    await confirmationResult.confirm(code);
+        showMessage(
+          "Your booking details are below.",
+          "आपकी बुकिंग की जानकारी नीचे है।"
+        );
 
-    message.textContent = "OTP verified. Loading bookings...";
+      } catch (error) {
+        console.error(error);
 
-    const verifiedPhone = auth.currentUser.phoneNumber;
+        showMessage(
+          "Unable to check booking. Please try again.",
+          "बुकिंग चेक नहीं हो सकी। कृपया दोबारा कोशिश करें।"
+        );
 
-    if (verifiedPhone !== "+91" + phoneInput.value.trim()) {
-      throw new Error("Verified mobile number does not match.");
-    }
-
-    const snapshot = await db.collection("bookings")
-      .where("phoneE164", "==", verifiedPhone)
-      .get();
-
-    results.innerHTML = "";
-
-    if (snapshot.empty) {
-      message.textContent =
-        "No booking found. Please check your mobile number.";
-      return;
-    }
-
-    message.textContent = "Your bookings:";
-
-    snapshot.forEach(doc => {
-      const booking = doc.data();
-      const card = document.createElement("div");
-      card.className = "booking";
-
-      const name = document.createElement("div");
-      name.textContent = "Name: " + (booking.name || "");
-
-      const service = document.createElement("div");
-      service.textContent = "Service: " + (booking.service || "");
-
-      const status = document.createElement("div");
-      status.className = "status";
-      status.textContent = "Status: " + (booking.status || "New");
-
-      const address = document.createElement("div");
-      address.textContent = "Address: " + (booking.address || "");
-
-      card.append(name, service, status, address);
-      results.appendChild(card);
+      } finally {
+        button.disabled = false;
+      }
     });
+  </script>
 
-  } catch (error) {
-    console.error(error);
-    message.textContent = error.message || "OTP verification failed.";
-  } finally {
-    verifyButton.disabled = false;
-  }
-});
-</script>
 </body>
 </html>
