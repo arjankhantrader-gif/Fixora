@@ -2,23 +2,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101F36">
-
-  <title>FIXORA | Home Appliance Repair</title>
-
-  <meta name="description" content="FIXORA provides AC, Refrigerator and Washing Machine repair services at your doorstep.">
-
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101F36">
+<title>FIXORA | Premium Home Appliance Repair</title>
+<meta name="description" content="FIXORA offers reliable AC, refrigerator and washing machine repair services. Book your doorstep repair service today.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.json">
 </head>
 
 <body>
 
 <header class="header">
-  <a href="index.html" class="logo">FIXORA<span>.</span></a>
-
+  <a href="#" class="logo">FIXORA<span>.</span></a>
   <button id="languageBtn" onclick="toggleLanguage()">हिंदी</button>
 </header>
 
@@ -26,57 +22,82 @@
 
 <section class="hero">
   <p class="tagline">REPAIR. RESTORE. RELAX.</p>
-
-  <h1 id="heroTitle">Expert Home Appliance Repair</h1>
-
-  <p id="heroText">
-    Reliable repair services for your AC,
-    Refrigerator and Washing Machine.
-  </p>
-
-  <a href="#services" class="btn">Explore Services</a>
-
-  <a href="https://wa.me/917900728170"
-     class="whatsapp">Book on WhatsApp</a>
+  <h1 id="heroTitle">Premium Home Appliance Repair</h1>
+  <p id="heroText">Professional AC, Refrigerator and Washing Machine repair at your doorstep.</p>
+  <a href="#booking" class="btn">Book a Service</a>
+  <a href="https://wa.me/917900728170" class="whatsapp">WhatsApp Us</a>
 </section>
 
 <section class="services" id="services">
-
   <h2 id="serviceTitle">Our Services</h2>
-
   <div class="service-grid">
-
     <article class="service-card">
       <div class="service-icon">❄️</div>
       <h3 id="acTitle">AC Repair</h3>
-      <p id="acText">AC repair and maintenance services.</p>
+      <p id="acText">AC installation, repair and maintenance.</p>
     </article>
-
     <article class="service-card">
       <div class="service-icon">🧊</div>
       <h3 id="fridgeTitle">Refrigerator Repair</h3>
       <p id="fridgeText">Fridge cooling and repair services.</p>
     </article>
-
     <article class="service-card">
       <div class="service-icon">🫧</div>
       <h3 id="washerTitle">Washing Machine Repair</h3>
-      <p id="washerText">Washing machine repair and service.</p>
+      <p id="washerText">Washing machine repair and maintenance.</p>
     </article>
-
   </div>
 </section>
 
-<section class="contact">
+<section class="services" id="booking">
+  <h2>Book Your Repair</h2>
+  <p>Fill in your details and our team will contact you.</p>
+
+  <form id="bookingForm" class="service-card">
+    <label for="customerName">Full Name</label>
+    <input id="customerName" type="text" maxlength="80" placeholder="Your name" required>
+
+    <label for="customerPhone">Mobile Number</label>
+    <input id="customerPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number" required>
+
+    <label for="customerService">Select Service</label>
+    <select id="customerService" required>
+      <option value="">Choose Service</option>
+      <option value="AC Repair">AC Repair</option>
+      <option value="Refrigerator Repair">Refrigerator Repair</option>
+      <option value="Washing Machine Repair">Washing Machine Repair</option>
+    </select>
+
+    <label for="customerAddress">Full Address</label>
+    <textarea id="customerAddress" maxlength="500" placeholder="Your address" required></textarea>
+
+    <label for="customerProblem">Describe Your Problem</label>
+    <textarea id="customerProblem" maxlength="1000" placeholder="What problem are you facing?" required></textarea>
+
+    <button type="submit" class="btn">Submit Booking</button>
+    <p id="bookingMessage" role="status"></p>
+  </form>
+</section>
+
+<section class="services" id="reviews">
+  <h2>Customer Reviews</h2>
+  <div id="reviewsList" class="service-grid">
+    <p>Customer feedback will appear here.</p>
+  </div>
+</section>
+
+<section class="services" id="gallery">
+  <h2>Our Repair Gallery</h2>
+  <div id="galleryList" class="service-grid">
+    <p>Our repair work photos will appear here.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
   <h2 id="contactTitle">Need a Repair?</h2>
-
-  <p id="contactText">
-    Contact FIXORA for home appliance repair.
-  </p>
-
-  <a href="tel:+917900728170" class="btn">
-    Call: 7900728170
-  </a>
+  <p id="contactText">Contact FIXORA for trusted appliance repair.</p>
+  <a href="tel:+917900728170" class="btn">Call 7900728170</a>
+  <a href="https://wa.me/917900728170" class="whatsapp">WhatsApp</a>
 </section>
 
 </main>
@@ -86,15 +107,12 @@
   <p>Repair. Restore. Relax.</p>
 </footer>
 
-<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
-<!-- FIXORA Firebase -->
 <script src="js/firebase.js"></script>
-
-<!-- FIXORA Language -->
+<script src="js/booking.js"></script>
 <script src="js/app.js"></script>
 
 </body>
