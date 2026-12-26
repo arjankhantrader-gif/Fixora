@@ -1,1 +1,201 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1830">
+<title>FIXORA | Customer Reviews</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #0b1830;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 600px;
+  margin: 35px auto;
+}
+
+h1, h2 { color: #c5a46d; }
+
+.card {
+  background: #142642;
+  border: 1px solid #c5a46d;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 16px;
+  border-radius: 8px;
+  border: 1px solid #52627a;
+  background: #0b1830;
+  color: white;
+  font-size: 16px;
+}
+
+textarea { min-height: 100px; }
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #c5a46d;
+  color: #0b1830;
+  border: 0;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.stars {
+  color: #ffc75e;
+  font-size: 22px;
+}
+
+.review {
+  padding: 15px 0;
+  border-bottom: 1px solid #52627a;
+  overflow-wrap: anywhere;
+}
+
+#reviewMessage { color: #ffd18a; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>FIXORA</h1>
+<p>Customer Reviews & Ratings</p>
+
+<div class="card">
+<h2>Write a Review</h2>
+
+<form id="reviewForm">
+
+<label>Your Name</label>
+<input id="reviewName" type="text" maxlength="80"
+required placeholder="Enter your name">
+
+<label>Your Rating</label>
+<select id="reviewRating" required>
+<option value="5">★★★★★ - Excellent</option>
+<option value="4">★★★★ - Very Good</option>
+<option value="3">★★★ - Good</option>
+<option value="2">★★ - Average</option>
+<option value="1">★ - Poor</option>
+</select>
+
+<label>Your Review</label>
+<textarea id="reviewText" maxlength="1000"
+required placeholder="Write your experience..."></textarea>
+
+<button type="submit">SUBMIT REVIEW</button>
+
+<p id="reviewMessage" role="status"></p>
+
+</form>
+</div>
+
+<div class="card">
+<h2>Customer Feedback</h2>
+<div id="reviewsList">Loading reviews...</div>
+</div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase.js"></script>
+
+<script>
+const form = document.getElementById("reviewForm");
+const message = document.getElementById("reviewMessage");
+const reviewsList = document.getElementById("reviewsList");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const name = document.getElementById("reviewName").value.trim();
+  const rating = Number(document.getElementById("reviewRating").value);
+  const review = document.getElementById("reviewText").value.trim();
+
+  if (!name || !review || rating < 1 || rating > 5) {
+    message.textContent = "Please fill all fields correctly.";
+    return;
+  }
+
+  const submitButton = form.querySelector("button");
+  submitButton.disabled = true;
+  message.textContent = "Submitting review...";
+
+  try {
+    await db.collection("reviews").add({
+      name: name,
+      rating: rating,
+      message: review,
+      approved: false,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    message.textContent =
+      "Thank you! Your review is submitted for approval.";
+    form.reset();
+
+  } catch (error) {
+    console.error(error);
+    message.textContent = "Review could not be submitted. Please try again.";
+  }
+
+  submitButton.disabled = false;
+});
+
+db.collection("reviews")
+  .where("approved", "==", true)
+  .onSnapshot((snapshot) => {
+    reviewsList.replaceChildren();
+
+    if (snapshot.empty) {
+      reviewsList.textContent = "No approved reviews yet.";
+      return;
+    }
+
+    snapshot.forEach((doc) => {
+      const data = doc.data();
+
+      const item = document.createElement("div");
+      item.className = "review";
+
+      const heading = document.createElement("h3");
+      heading.textContent = data.name || "Customer";
+
+      const stars = document.createElement("div");
+      stars.className = "stars";
+      stars.textContent = "★".repeat(data.rating || 0);
+
+      const text = document.createElement("p");
+      text.textContent = data.message || "";
+
+      item.append(heading, stars, text);
+      reviewsList.appendChild(item);
+    });
+  }, (error) => {
+    console.error(error);
+    reviewsList.textContent = "Unable to load reviews.";
+  });
+</script>
+
+</body>
+</html>
+
