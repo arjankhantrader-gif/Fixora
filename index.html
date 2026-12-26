@@ -1,111 +1,595 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101F36">
-<title>FIXORA | Premium Home Appliance Repair</title>
-<meta name="description" content="FIXORA offers reliable AC, refrigerator and washing machine repair services. Book your doorstep repair service today.">
-<link rel="stylesheet" href="css/style.css">
-<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1830">
+<meta name="description" content="FIXORA - Professional AC, refrigerator and washing machine repair services.">
+<title>FIXORA | Premium Appliance Repair</title>
+
+<style>
+:root {
+  --navy:#0b1830;
+  --panel:#142642;
+  --gold:#c5a46d;
+  --cream:#f4f0e8;
+  --muted:#b9c3d3;
+}
+
+* { box-sizing:border-box; scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:var(--navy);
+  color:var(--cream);
+  font-family:Arial,sans-serif;
+}
+
+a { color:inherit; text-decoration:none; }
+
+.container {
+  width:min(1150px,92%);
+  margin:auto;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#0b1830f2;
+  border-bottom:1px solid #c5a46d55;
+  backdrop-filter:blur(12px);
+}
+
+.nav {
+  min-height:75px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.logo {
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:27px;
+  letter-spacing:4px;
+  font-weight:bold;
+}
+
+.nav-links {
+  display:flex;
+  gap:22px;
+  align-items:center;
+  font-size:14px;
+}
+
+.nav-links a:hover { color:var(--gold); }
+
+.btn {
+  display:inline-block;
+  padding:13px 21px;
+  border-radius:7px;
+  background:var(--gold);
+  color:var(--navy);
+  font-weight:bold;
+  border:0;
+  cursor:pointer;
+}
+
+.btn-outline {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+}
+
+.hero {
+  min-height:570px;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:35px;
+  padding-top:55px;
+  padding-bottom:55px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.hero h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.12;
+  margin:20px 0;
+}
+
+.hero h1 span { color:var(--gold); }
+
+.hero p {
+  color:var(--muted);
+  line-height:1.8;
+  font-size:17px;
+  max-width:520px;
+}
+
+.hero-image {
+  width:100%;
+  height:410px;
+  object-fit:cover;
+  border-radius:18px;
+  border:1px solid #c5a46d88;
+  box-shadow:0 20px 60px #0006;
+}
+
+.hero-actions {
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+
+section { padding:75px 0; }
+
+.section-heading {
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.section-heading h2 {
+  font-family:Georgia,serif;
+  font-size:36px;
+  color:var(--gold);
+  margin-bottom:12px;
+}
+
+.section-heading p { color:var(--muted); }
+
+.services {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.service-card {
+  background:var(--panel);
+  border:1px solid #c5a46d55;
+  border-radius:14px;
+  overflow:hidden;
+  transition:.25s;
+}
+
+.service-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--gold);
+}
+
+.service-card img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+}
+
+.service-content { padding:23px; }
+
+.service-content h3 {
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:22px;
+}
+
+.service-content p {
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.text-link {
+  color:var(--gold);
+  font-weight:bold;
+}
+
+.why {
+  background:#101f39;
+}
+
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.feature {
+  background:var(--panel);
+  padding:25px;
+  border-radius:12px;
+  border:1px solid #ffffff16;
+  text-align:center;
+}
+
+.feature .symbol {
+  font-size:35px;
+  margin-bottom:12px;
+}
+
+.feature h3 { color:var(--gold); }
+
+.feature p {
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.booking-section {
+  background:linear-gradient(140deg,#142642,#0b1830);
+}
+
+.booking-box {
+  max-width:700px;
+  margin:auto;
+  background:var(--panel);
+  border:1px solid var(--gold);
+  border-radius:16px;
+  padding:30px;
+}
+
+.booking-box label {
+  display:block;
+  margin:15px 0 8px;
+  color:var(--cream);
+}
+
+.booking-box input,
+.booking-box select,
+.booking-box textarea {
+  width:100%;
+  padding:14px;
+  border-radius:7px;
+  border:1px solid #52627a;
+  background:var(--navy);
+  color:white;
+  font-size:15px;
+}
+
+.booking-box textarea {
+  min-height:110px;
+  resize:vertical;
+}
+
+.booking-box button {
+  width:100%;
+  margin-top:20px;
+  font-size:16px;
+}
+
+#bookingMessage {
+  color:var(--gold);
+  text-align:center;
+}
+
+.reviews {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.review-card {
+  background:var(--panel);
+  padding:22px;
+  border-radius:12px;
+  border:1px solid #ffffff20;
+}
+
+.review-stars {
+  color:#ffc75e;
+  font-size:22px;
+}
+
+.review-card h3 { color:var(--gold); }
+
+.review-card p {
+  color:var(--muted);
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.gallery img {
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  border-radius:12px;
+  border:1px solid #c5a46d66;
+}
+
+.contact {
+  background:#142642;
+  text-align:center;
+}
+
+.contact h2 {
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:35px;
+}
+
+.contact p { color:var(--muted); }
+
+footer {
+  text-align:center;
+  padding:28px 15px;
+  color:var(--muted);
+  border-top:1px solid #c5a46d55;
+  font-size:13px;
+}
+
+.whatsapp-float {
+  position:fixed;
+  right:18px;
+  bottom:20px;
+  z-index:20;
+  background:#20c76a;
+  color:white;
+  padding:14px 18px;
+  border-radius:50px;
+  font-weight:bold;
+  box-shadow:0 5px 20px #0007;
+}
+
+@media(max-width:800px) {
+  .nav-links { gap:12px; font-size:12px; }
+  .hero { grid-template-columns:1fr; }
+  .hero-image { height:300px; }
+  .services,.features,.reviews { grid-template-columns:1fr; }
+  .gallery { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:480px) {
+  .nav { flex-wrap:wrap; padding:12px 0; }
+  .nav-links { width:100%; justify-content:space-between; }
+  .hero { padding-top:35px; }
+  .hero h1 { font-size:42px; }
+  .section-heading h2 { font-size:29px; }
+  .booking-box { padding:20px; }
+  .gallery img { height:150px; }
+}
+</style>
 </head>
 
 <body>
 
-<header class="header">
-  <a href="#" class="logo">FIXORA<span>.</span></a>
-  <button id="languageBtn" onclick="toggleLanguage()">हिंदी</button>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">FIXORA</a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#booking">Booking</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 
-<section class="hero">
-  <p class="tagline">REPAIR. RESTORE. RELAX.</p>
-  <h1 id="heroTitle">Premium Home Appliance Repair</h1>
-  <p id="heroText">Professional AC, Refrigerator and Washing Machine repair at your doorstep.</p>
-  <a href="#booking" class="btn">Book a Service</a>
-  <a href="https://wa.me/917900728170" class="whatsapp">WhatsApp Us</a>
-</section>
+<div class="container hero">
+  <div>
+    <div class="eyebrow">REPAIR. RESTORE. RELAX.</div>
+    <h1>Premium Home <span>Appliance</span> Repair</h1>
+    <p>
+      Professional AC, refrigerator and washing machine
+      repair services at your doorstep. Quality care for
+      the appliances that make your home comfortable.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="#booking">Book a Service</a>
+      <a class="btn btn-outline"
+         href="https://wa.me/917900728170">
+         WhatsApp Us
+      </a>
+    </div>
+  </div>
 
-<section class="services" id="services">
-  <h2 id="serviceTitle">Our Services</h2>
-  <div class="service-grid">
-    <article class="service-card">
-      <div class="service-icon">❄️</div>
-      <h3 id="acTitle">AC Repair</h3>
-      <p id="acText">AC installation, repair and maintenance.</p>
-    </article>
-    <article class="service-card">
-      <div class="service-icon">🧊</div>
-      <h3 id="fridgeTitle">Refrigerator Repair</h3>
-      <p id="fridgeText">Fridge cooling and repair services.</p>
-    </article>
-    <article class="service-card">
-      <div class="service-icon">🫧</div>
-      <h3 id="washerTitle">Washing Machine Repair</h3>
-      <p id="washerText">Washing machine repair and maintenance.</p>
-    </article>
+  <img class="hero-image"
+    src="https://www.aerocooljaipur.in/technician.png"
+    alt="Technician repairing an air conditioner">
+</div>
+
+<section id="services">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">WHAT WE REPAIR</div>
+      <h2>Our Premium Services</h2>
+      <p>Expert care for your essential home appliances.</p>
+    </div>
+
+    <div class="services">
+
+      <article class="service-card">
+        <img
+          src="https://www.servicenter.co.in/images2/Ac%20repair.png"
+          alt="AC repair technician">
+        <div class="service-content">
+          <h3>AC Repair</h3>
+          <p>AC servicing, cooling problems, installation,
+             maintenance and repair.</p>
+          <a class="text-link" href="#booking">Book AC Service →</a>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img
+          src="https://www.cagrimerkez.com.tr/assets/images/buzdolabi-1.png"
+          alt="Refrigerator repair technician">
+        <div class="service-content">
+          <h3>Refrigerator Repair</h3>
+          <p>Fridge cooling issues, unusual sounds,
+             electrical faults and maintenance.</p>
+          <a class="text-link" href="#booking">Book Fridge Service →</a>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img
+          src="https://punehomeservice.com/images/hero.png"
+          alt="Washing machine repair technician">
+        <div class="service-content">
+          <h3>Washing Machine Repair</h3>
+          <p>Washing machine repair, water leakage,
+             drum issues and maintenance.</p>
+          <a class="text-link" href="#booking">Book Washing Machine Service →</a>
+        </div>
+      </article>
+
+    </div>
   </div>
 </section>
 
-<section class="services" id="booking">
-  <h2>Book Your Repair</h2>
-  <p>Fill in your details and our team will contact you.</p>
+<section class="why">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">THE FIXORA PROMISE</div>
+      <h2>Why Choose FIXORA?</h2>
+    </div>
 
-  <form id="bookingForm" class="service-card">
-    <label for="customerName">Full Name</label>
-    <input id="customerName" type="text" maxlength="80" placeholder="Your name" required>
+    <div class="features">
+      <div class="feature">
+        <div class="symbol">🛠️</div>
+        <h3>Professional Repair</h3>
+        <p>Careful attention to your appliance repair needs.</p>
+      </div>
 
-    <label for="customerPhone">Mobile Number</label>
-    <input id="customerPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number" required>
+      <div class="feature">
+        <div class="symbol">🏠</div>
+        <h3>Doorstep Service</h3>
+        <p>Book a repair request from the comfort of your home.</p>
+      </div>
 
-    <label for="customerService">Select Service</label>
-    <select id="customerService" required>
-      <option value="">Choose Service</option>
-      <option value="AC Repair">AC Repair</option>
-      <option value="Refrigerator Repair">Refrigerator Repair</option>
-      <option value="Washing Machine Repair">Washing Machine Repair</option>
-    </select>
-
-    <label for="customerAddress">Full Address</label>
-    <textarea id="customerAddress" maxlength="500" placeholder="Your address" required></textarea>
-
-    <label for="customerProblem">Describe Your Problem</label>
-    <textarea id="customerProblem" maxlength="1000" placeholder="What problem are you facing?" required></textarea>
-
-    <button type="submit" class="btn">Submit Booking</button>
-    <p id="bookingMessage" role="status"></p>
-  </form>
-</section>
-
-<section class="services" id="reviews">
-  <h2>Customer Reviews</h2>
-  <div id="reviewsList" class="service-grid">
-    <p>Customer feedback will appear here.</p>
+      <div class="feature">
+        <div class="symbol">🤝</div>
+        <h3>Customer Support</h3>
+        <p>Contact our team for booking and service updates.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="services" id="gallery">
-  <h2>Our Repair Gallery</h2>
-  <div id="galleryList" class="service-grid">
-    <p>Our repair work photos will appear here.</p>
+<section class="booking-section" id="booking">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">BOOK YOUR SERVICE</div>
+      <h2>Get Your Appliance Repaired</h2>
+      <p>Submit your details and our team will contact you.</p>
+    </div>
+
+    <div class="booking-box">
+      <form id="bookingForm">
+
+        <label for="customerName">Full Name</label>
+        <input id="customerName" type="text"
+          maxlength="80" required placeholder="Your name">
+
+        <label for="customerPhone">Mobile Number</label>
+        <input id="customerPhone" type="tel"
+          inputmode="numeric" maxlength="10"
+          pattern="[0-9]{10}" required
+          placeholder="10 digit mobile number">
+
+        <label for="customerService">Select Service</label>
+        <select id="customerService" required>
+          <option value="">Choose your service</option>
+          <option value="AC Repair">AC Repair</option>
+          <option value="Refrigerator Repair">Refrigerator Repair</option>
+          <option value="Washing Machine Repair">Washing Machine Repair</option>
+        </select>
+
+        <label for="customerAddress">Full Address</label>
+        <textarea id="customerAddress" maxlength="500"
+          required placeholder="Your full address"></textarea>
+
+        <label for="customerProblem">Describe Your Problem</label>
+        <textarea id="customerProblem" maxlength="1000"
+          required placeholder="Describe your appliance problem"></textarea>
+
+        <button class="btn" type="submit">SUBMIT BOOKING</button>
+        <p id="bookingMessage" role="status"></p>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">CUSTOMER EXPERIENCES</div>
+      <h2>What Our Customers Say</h2>
+      <p>Feedback shared by our customers.</p>
+    </div>
+
+    <div class="reviews" id="homeReviews">
+      <p>Loading customer reviews...</p>
+    </div>
+
+    <div style="text-align:center;margin-top:30px">
+      <a class="btn btn-outline" href="reviews.html">
+        Write a Review
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">OUR WORK</div>
+      <h2>Repair Gallery</h2>
+      <p>A look at appliance repair work.</p>
+    </div>
+
+    <div class="gallery">
+      <img src="https://www.aerocooljaipur.in/technician.png"
+        alt="AC servicing work">
+      <img src="https://www.cagrimerkez.com.tr/assets/images/buzdolabi-1.png"
+        alt="Refrigerator servicing work">
+      <img src="https://punehomeservice.com/images/hero.png"
+        alt="Washing machine servicing work">
+    </div>
   </div>
 </section>
 
 <section class="contact" id="contact">
-  <h2 id="contactTitle">Need a Repair?</h2>
-  <p id="contactText">Contact FIXORA for trusted appliance repair.</p>
-  <a href="tel:+917900728170" class="btn">Call 7900728170</a>
-  <a href="https://wa.me/917900728170" class="whatsapp">WhatsApp</a>
+  <div class="container">
+    <div class="eyebrow">WE ARE HERE TO HELP</div>
+    <h2>Need a Repair?</h2>
+    <p>Contact FIXORA for your appliance repair requirements.</p>
+    <p><strong>Call:</strong> 7900728170</p>
+    <a class="btn" href="tel:7900728170">CALL FIXORA</a>
+    <a class="btn btn-outline"
+       href="https://wa.me/917900728170">WHATSAPP</a>
+  </div>
 </section>
 
 </main>
 
 <footer>
+  <div class="logo">FIXORA</div>
   <p>© 2026 FIXORA. All Rights Reserved.</p>
   <p>Repair. Restore. Relax.</p>
 </footer>
+
+<a class="whatsapp-float"
+   href="https://wa.me/917900728170"
+   target="_blank" rel="noopener">
+   WhatsApp
+</a>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -114,6 +598,46 @@
 <script src="js/firebase.js"></script>
 <script src="js/booking.js"></script>
 <script src="js/app.js"></script>
+
+<script>
+const homeReviews = document.getElementById("homeReviews");
+
+db.collection("reviews")
+  .where("approved", "==", true)
+  .onSnapshot((snapshot) => {
+    homeReviews.replaceChildren();
+
+    if (snapshot.empty) {
+      homeReviews.textContent = "Customer feedback will appear here.";
+      return;
+    }
+
+    snapshot.forEach((doc) => {
+      const data = doc.data();
+
+      const card = document.createElement("article");
+      card.className = "review-card";
+
+      const stars = document.createElement("div");
+      stars.className = "review-stars";
+      stars.textContent = "★".repeat(
+        Math.max(0, Math.min(5, Number(data.rating) || 0))
+      );
+
+      const name = document.createElement("h3");
+      name.textContent = data.name || "Customer";
+
+      const review = document.createElement("p");
+      review.textContent = data.message || "";
+
+      card.append(stars, name, review);
+      homeReviews.appendChild(card);
+    });
+  }, (error) => {
+    console.error("Review loading error:", error);
+    homeReviews.textContent = "Reviews are temporarily unavailable.";
+  });
+</script>
 
 </body>
 </html>
