@@ -4,6 +4,7 @@ async function saveBooking(booking) {
     await db.collection("bookings").add({
       name: booking.name,
       phone: booking.phone,
+      phoneE164: "+91" + booking.phone,
       service: booking.service,
       address: booking.address,
       problem: booking.problem,
@@ -43,17 +44,9 @@ document.addEventListener("DOMContentLoaded", () => {
       problem: document.getElementById("customerProblem").value.trim()
     };
 
-    if (
-      !booking.name ||
-      !booking.phone ||
-      !booking.service ||
-      !booking.address ||
-      !booking.problem
-    ) {
-      showMessage(
-        "Please fill in all fields.",
-        "कृपया सभी जानकारी भरें।"
-      );
+    if (!booking.name || !booking.phone || !booking.service ||
+        !booking.address || !booking.problem) {
+      showMessage("Please fill in all fields.", "कृपया सभी जानकारी भरें।");
       return;
     }
 
@@ -66,13 +59,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const submitButton = form.querySelector('button[type="submit"]');
-
     if (submitButton) submitButton.disabled = true;
 
-    showMessage(
-      "Submitting your booking...",
-      "आपकी बुकिंग जमा हो रही है..."
-    );
+    showMessage("Submitting your booking...", "आपकी बुकिंग जमा हो रही है...");
 
     const result = await saveBooking(booking);
 
