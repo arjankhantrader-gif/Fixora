@@ -22,7 +22,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("bookingForm");
   const message = document.getElementById("bookingMessage");
 
-  if (!form) return;
+  if (!form || !message) return;
+
+  function isHindi() {
+    return localStorage.getItem("fixoraLanguage") === "hi";
+  }
+
+  function showMessage(english, hindi) {
+    message.textContent = isHindi() ? hindi : english;
+  }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -35,29 +43,50 @@ document.addEventListener("DOMContentLoaded", () => {
       problem: document.getElementById("customerProblem").value.trim()
     };
 
-    if (!booking.name || !booking.phone || !booking.service ||
-        !booking.address || !booking.problem) {
-      message.textContent = "Please fill in all fields.";
+    if (
+      !booking.name ||
+      !booking.phone ||
+      !booking.service ||
+      !booking.address ||
+      !booking.problem
+    ) {
+      showMessage(
+        "Please fill in all fields.",
+        "कृपया सभी जानकारी भरें।"
+      );
       return;
     }
 
     if (!/^[0-9]{10}$/.test(booking.phone)) {
-      message.textContent = "Enter a valid 10-digit phone number.";
+      showMessage(
+        "Enter a valid 10-digit phone number.",
+        "कृपया सही 10 अंकों का मोबाइल नंबर डालें।"
+      );
       return;
     }
 
     const submitButton = form.querySelector('button[type="submit"]');
+
     if (submitButton) submitButton.disabled = true;
 
-    message.textContent = "Submitting your booking...";
+    showMessage(
+      "Submitting your booking...",
+      "आपकी बुकिंग जमा हो रही है..."
+    );
 
     const result = await saveBooking(booking);
 
     if (result.success) {
-      message.textContent = "Booking submitted successfully!";
+      showMessage(
+        "Booking submitted successfully!",
+        "आपकी बुकिंग सफलतापूर्वक जमा हो गई है!"
+      );
       form.reset();
     } else {
-      message.textContent = "Booking failed. Please try again.";
+      showMessage(
+        "Booking failed. Please try again.",
+        "बुकिंग जमा नहीं हुई। कृपया दोबारा कोशिश करें।"
+      );
     }
 
     if (submitButton) submitButton.disabled = false;
