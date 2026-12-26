@@ -1,1 +1,665 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b2d">
+<meta name="description" content="FIXORA - AC, Fridge and Washing Machine Repair Service. Easy home service booking through WhatsApp.">
+<title>FIXORA | Home Appliance Repair</title>
+
+<style>
+:root{
+ --dark:#101b2d;
+ --blue:#173c60;
+ --gold:#eab85b;
+ --light:#f5f7fa;
+ --white:#ffffff;
+ --text:#263449;
+ --muted:#68778a;
+ --green:#159b59;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,sans-serif;
+ color:var(--text);
+ background:var(--light);
+ line-height:1.6;
+}
+a{text-decoration:none}
+button,input,textarea,select{font:inherit}
+.container{width:min(1120px,90%);margin:auto}
+
+/* NAVBAR */
+header{
+ background:var(--dark);
+ color:white;
+ position:sticky;
+ top:0;
+ z-index:100;
+ box-shadow:0 3px 15px #0002;
+}
+nav{
+ min-height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
+.logo{
+ color:var(--gold);
+ font-size:27px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+.navlinks{display:flex;gap:25px;align-items:center}
+.navlinks a{color:white;font-size:14px}
+.navlinks a:hover{color:var(--gold)}
+.navbtn{
+ background:var(--gold);
+ color:var(--dark)!important;
+ padding:10px 17px;
+ border-radius:7px;
+ font-weight:bold;
+}
+.menu{display:none;background:none;color:white;border:0;font-size:27px}
+
+/* HERO */
+.hero{
+ background:linear-gradient(120deg,#101b2d,#174b77);
+ color:white;
+ padding:100px 0;
+ overflow:hidden;
+}
+.hero-content{max-width:720px}
+.eyebrow{
+ color:var(--gold);
+ font-weight:bold;
+ letter-spacing:3px;
+ font-size:13px;
+}
+.hero h1{
+ font-size:clamp(38px,7vw,68px);
+ line-height:1.12;
+ margin:20px 0;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+ color:#dce6f0;
+ font-size:17px;
+ max-width:600px;
+}
+.actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+.btn{
+ display:inline-block;
+ padding:14px 23px;
+ border-radius:8px;
+ font-weight:bold;
+ transition:.2s;
+ border:0;
+ cursor:pointer;
+}
+.btn:hover{transform:translateY(-3px)}
+.btn-gold{background:var(--gold);color:var(--dark)}
+.btn-outline{border:1px solid white;color:white}
+.btn-green{background:var(--green);color:white}
+
+/* TRUST STRIP */
+.trust{
+ background:white;
+ padding:22px 0;
+ border-bottom:1px solid #e8edf3;
+}
+.trust-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ text-align:center;
+ gap:15px;
+}
+.trust strong{color:var(--blue);font-size:15px}
+
+/* SECTIONS */
+section{padding:75px 0}
+.section-heading{text-align:center;margin-bottom:40px}
+.section-heading small{color:#b17b20;font-weight:bold;letter-spacing:2px}
+.section-heading h2{
+ color:var(--dark);
+ font-size:clamp(27px,4vw,38px);
+ margin:8px 0;
+}
+.section-heading p{color:var(--muted)}
+
+/* SERVICES */
+.service-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+}
+.service-card{
+ background:white;
+ padding:30px 24px;
+ border-radius:15px;
+ border:1px solid #e8edf3;
+ box-shadow:0 8px 25px #10243a08;
+ transition:.25s;
+}
+.service-card:hover{
+ transform:translateY(-6px);
+ box-shadow:0 12px 30px #10243a15;
+}
+.service-icon{font-size:48px}
+.service-card h3{color:var(--dark);margin:15px 0 8px}
+.service-card p{color:var(--muted);font-size:14px}
+.service-card a{
+ display:inline-block;
+ color:#a8731b;
+ font-weight:bold;
+ margin-top:18px;
+}
+
+/* ABOUT */
+.about{background:white}
+.about-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ gap:45px;
+}
+.about-art{
+ background:linear-gradient(135deg,#10243a,#245b85);
+ color:white;
+ border-radius:18px;
+ min-height:280px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:30px;
+}
+.about-art .big{font-size:85px}
+.about-art h3{color:var(--gold);font-size:28px}
+.about-text h2{font-size:35px;color:var(--dark);margin-bottom:15px}
+.about-text p{color:var(--muted);margin-bottom:13px}
+.points{margin-top:20px}
+.points div{margin:10px 0;font-weight:bold}
+.points span{color:var(--green);margin-right:8px}
+
+/* WHY US */
+.why-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.why-card{
+ background:white;
+ padding:23px;
+ border-radius:12px;
+ text-align:center;
+}
+.why-card .icon{font-size:34px}
+.why-card h3{font-size:17px;color:var(--dark);margin:9px 0}
+.why-card p{font-size:13px;color:var(--muted)}
+
+/* BOOKING */
+.booking{
+ background:linear-gradient(120deg,#101b2d,#173c60);
+ color:white;
+}
+.booking .section-heading h2{color:white}
+.booking .section-heading p{color:#d6e1ed}
+.form-box{
+ background:white;
+ color:var(--text);
+ max-width:750px;
+ margin:auto;
+ padding:30px;
+ border-radius:16px;
+}
+.form-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:17px;
+}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+input,select,textarea{
+ width:100%;
+ border:1px solid #d6dee8;
+ border-radius:8px;
+ padding:13px;
+ background:#fbfcfe;
+ outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:#23689d}
+textarea{min-height:95px;resize:vertical}
+.submit{
+ width:100%;
+ background:var(--green);
+ color:white;
+ padding:15px;
+ border:0;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+
+/* PROCESS */
+.process-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+.process-card{text-align:center;padding:20px}
+.number{
+ width:50px;height:50px;
+ border-radius:50%;
+ display:grid;place-items:center;
+ background:var(--gold);
+ color:var(--dark);
+ font-size:21px;font-weight:bold;
+ margin:auto auto 15px;
+}
+.process-card h3{color:var(--dark);margin-bottom:7px}
+.process-card p{color:var(--muted);font-size:14px}
+
+/* FAQ */
+.faq-list{max-width:800px;margin:auto}
+details{
+ background:white;
+ margin-bottom:12px;
+ padding:18px 20px;
+ border-radius:9px;
+ border:1px solid #e8edf3;
+}
+summary{font-weight:bold;color:var(--dark);cursor:pointer}
+details p{color:var(--muted);margin-top:12px;font-size:14px}
+
+/* CONTACT */
+.contact{background:white;text-align:center}
+.contact-card{
+ max-width:650px;margin:auto;
+ background:var(--light);
+ padding:30px;border-radius:15px;
+}
+.contact-card h3{font-size:25px;color:var(--dark)}
+.contact-card p{margin:10px;color:var(--muted)}
+.phone{font-size:25px;color:#173c60;font-weight:bold}
+
+/* FOOTER */
+footer{background:#0b1422;color:#d5dfeb;padding:35px 0 20px}
+.footer-grid{
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:30px;
+}
+footer h3{color:var(--gold);margin-bottom:12px}
+footer p,footer a{color:#b9c5d2;font-size:14px}
+footer a{display:block;margin:7px 0}
+.copyright{
+ border-top:1px solid #ffffff20;
+ text-align:center;
+ margin-top:30px;padding-top:20px;
+ font-size:12px;color:#98a9bc;
+}
+.float-wa{
+ position:fixed;bottom:20px;right:18px;
+ background:#1cbd60;color:white;
+ padding:14px 18px;border-radius:35px;
+ font-weight:bold;z-index:99;
+ box-shadow:0 5px 20px #0003;
+}
+
+@media(max-width:750px){
+ .menu{display:block}
+ .navlinks{
+  display:none;position:absolute;
+  top:76px;left:0;width:100%;
+  background:var(--dark);
+  padding:22px;
+  flex-direction:column;
+  align-items:flex-start;
+ }
+ .navlinks.show{display:flex}
+ .hero{padding:70px 0}
+ .service-grid,.why-grid{grid-template-columns:1fr}
+ .about-grid{grid-template-columns:1fr}
+ .process-grid{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr}
+ .trust-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .form-box{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+<a class="logo" href="#home">FIXORA.</a>
+<button class="menu" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+<div class="navlinks" id="navlinks">
+<a href="#home" onclick="closeMenu()">Home</a>
+<a href="#services" onclick="closeMenu()">Services</a>
+<a href="#about" onclick="closeMenu()">About</a>
+<a href="#booking" onclick="closeMenu()">Booking</a>
+<a href="#contact" onclick="closeMenu()">Contact</a>
+<a class="navbtn" href="tel:+917900728170">Call Now</a>
+</div>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="hero" id="home">
+<div class="container hero-content">
+<div class="eyebrow">COMPLETE HOME APPLIANCE CARE</div>
+<h1>Your Home Appliances.<br><span>Our Responsibility.</span></h1>
+<p>
+FIXORA provides AC, Refrigerator and Washing Machine
+repair services. Contact us for convenient home appliance
+repair assistance and easy booking.
+</p>
+<div class="actions">
+<a class="btn btn-gold" href="#booking">Book A Service</a>
+<a class="btn btn-outline" href="tel:+917900728170">☎ Call Now</a>
+<a class="btn btn-green" href="https://wa.me/917900728170">WhatsApp</a>
+</div>
+</div>
+</div>
+
+<div class="trust">
+<div class="container trust-grid">
+<div>✓ Easy Booking</div>
+<div>✓ Direct Contact</div>
+<div>✓ Home Service Enquiry</div>
+</div>
+</div>
+
+<section id="services">
+<div class="container">
+<div class="section-heading">
+<small>WHAT WE DO</small>
+<h2>Our Repair Services</h2>
+<p>Solutions for your essential home appliances.</p>
+</div>
+
+<div class="service-grid">
+<div class="service-card">
+<div class="service-icon">❄️</div>
+<h3>AC Repair & Service</h3>
+<p>AC inspection, cooling problems, troubleshooting and general maintenance assistance.</p>
+<a href="#booking">Book AC Service →</a>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🧊</div>
+<h3>Refrigerator Repair</h3>
+<p>Refrigerator cooling issues, common faults and general repair assistance.</p>
+<a href="#booking">Book Fridge Service →</a>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🧺</div>
+<h3>Washing Machine Repair</h3>
+<p>Help with drainage, spinning, machine malfunction and common washing machine problems.</p>
+<a href="#booking">Book Washing Machine Service →</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container about-grid">
+<div class="about-art">
+<div class="big">🛠️</div>
+<h3>FIXORA</h3>
+<p>Repair. Restore. Relax.</p>
+</div>
+<div class="about-text">
+<small style="color:#b17b20;font-weight:bold">ABOUT FIXORA</small>
+<h2>We Care For Your Home Appliances</h2>
+<p>
+FIXORA is a home appliance repair service focused on
+AC, Refrigerator and Washing Machine repair.
+</p>
+<p>
+Our aim is to make repair enquiries easy through direct
+phone contact and WhatsApp booking. We believe in
+clear communication and responsible service.
+</p>
+<div class="points">
+<div><span>✓</span> Convenient booking</div>
+<div><span>✓</span> Direct communication</div>
+<div><span>✓</span> Multiple appliance services</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="why">
+<div class="container">
+<div class="section-heading">
+<small>WHY FIXORA</small>
+<h2>Why Contact Us?</h2>
+<p>Simple ways to request your repair service.</p>
+</div>
+<div class="why-grid">
+<div class="why-card">
+<div class="icon">📲</div>
+<h3>Easy Booking</h3>
+<p>Send your repair enquiry through WhatsApp.</p>
+</div>
+<div class="why-card">
+<div class="icon">☎️</div>
+<h3>Direct Contact</h3>
+<p>Speak directly with us about your appliance problem.</p>
+</div>
+<div class="why-card">
+<div class="icon">🏠</div>
+<h3>Home Service Enquiry</h3>
+<p>Share your address to discuss a convenient visit.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="booking" id="booking">
+<div class="container">
+<div class="section-heading">
+<small>GET STARTED</small>
+<h2>Book Your Repair Service</h2>
+<p>Fill in the details and send your enquiry on WhatsApp.</p>
+</div>
+<div class="form-box">
+<form id="bookingForm">
+<div class="form-grid">
+<div class="field">
+<label for="customer">Your Name *</label>
+<input id="customer" required placeholder="Enter your name">
+</div>
+<div class="field">
+<label for="mobile">Your Mobile Number *</label>
+<input id="mobile" type="tel" inputmode="numeric"
+maxlength="10" required placeholder="10 digit mobile number">
+</div>
+<div class="field full">
+<label for="service">Select Service *</label>
+<select id="service" required>
+<option value="">Choose your service</option>
+<option>AC Repair</option>
+<option>Refrigerator Repair</option>
+<option>Washing Machine Repair</option>
+</select>
+</div>
+<div class="field full">
+<label for="address">Your Address / Area *</label>
+<input id="address" required placeholder="Enter your area and address">
+</div>
+<div class="field full">
+<label for="problem">Describe Your Problem</label>
+<textarea id="problem" placeholder="Tell us what happened to your appliance"></textarea>
+</div>
+<div class="field full">
+<button class="submit" type="submit">Send Booking on WhatsApp →</button>
+</div>
+</div>
+<p class="note">Your enquiry will open in WhatsApp. Please press Send there to submit it.</p>
+</form>
+</div>
+</div>
+</section>
+
+<section id="process">
+<div class="container">
+<div class="section-heading">
+<small>HOW IT WORKS</small>
+<h2>Book In 3 Simple Steps</h2>
+</div>
+<div class="process-grid">
+<div class="process-card">
+<div class="number">1</div>
+<h3>Choose Service</h3>
+<p>Select AC, Refrigerator or Washing Machine repair.</p>
+</div>
+<div class="process-card">
+<div class="number">2</div>
+<h3>Send Details</h3>
+<p>Share your name, contact and appliance problem.</p>
+</div>
+<div class="process-card">
+<div class="number">3</div>
+<h3>Confirm Visit</h3>
+<p>Discuss service availability, visit time and charges by phone.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="faq" style="background:#edf2f7">
+<div class="container">
+<div class="section-heading">
+<small>HELP CENTER</small>
+<h2>Frequently Asked Questions</h2>
+</div>
+<div class="faq-list">
+<details>
+<summary>Which appliances do you repair?</summary>
+<p>We accept service enquiries for AC, Refrigerator and Washing Machine repairs.</p>
+</details>
+<details>
+<summary>How can I book a repair?</summary>
+<p>Fill out the booking form on this website. It will open WhatsApp with your enquiry details.</p>
+</details>
+<details>
+<summary>How do I know the repair charges?</summary>
+<p>Repair charges depend on the appliance and problem. Please discuss the estimate before approving any repair.</p>
+</details>
+<details>
+<summary>Do you provide home visits?</summary>
+<p>Contact us with your area and address to confirm home service availability.</p>
+</details>
+<details>
+<summary>How can I contact FIXORA?</summary>
+<p>You can call 7900728170 or send a WhatsApp message.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<div class="section-heading">
+<small>CONTACT US</small>
+<h2>Let's Fix It Together</h2>
+<p>Have an appliance problem? Contact FIXORA.</p>
+</div>
+<div class="contact-card">
+<h3>FIXORA</h3>
+<p>Complete Home Appliance Repair & Care</p>
+<p>Call or WhatsApp us for service enquiries.</p>
+<div class="phone">7900728170</div>
+<div class="actions" style="justify-content:center">
+<a class="btn btn-gold" href="tel:+917900728170">Call FIXORA</a>
+<a class="btn btn-green" href="https://wa.me/917900728170">WhatsApp FIXORA</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<h3>FIXORA.</h3>
+<p>AC, Refrigerator and Washing Machine repair service enquiries.</p>
+<p style="margin-top:10px">Repair. Restore. Relax.</p>
+</div>
+<div>
+<h3>Quick Links</h3>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#about">About Us</a>
+<a href="#booking">Book Service</a>
+</div>
+<div>
+<h3>Contact</h3>
+<a href="tel:+917900728170">7900728170</a>
+<a href="https://wa.me/917900728170">WhatsApp</a>
+<a href="#contact">Contact Us</a>
+</div>
+</div>
+<div class="copyright">
+© <span id="year"></span> FIXORA. All Rights Reserved.
+</div>
+</div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/917900728170">WhatsApp ✆</a>
+
+<script>
+function toggleMenu(){
+ document.getElementById("navlinks").classList.toggle("show");
+}
+function closeMenu(){
+ document.getElementById("navlinks").classList.remove("show");
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name=document.getElementById("customer").value.trim();
+ const mobile=document.getElementById("mobile").value.trim();
+ const service=document.getElementById("service").value;
+ const address=document.getElementById("address").value.trim();
+ const problem=document.getElementById("problem").value.trim();
+
+ if(!/^[0-9]{10}$/.test(mobile)){
+  alert("Please enter a valid 10 digit mobile number.");
+  return;
+ }
+
+ const message=
+ "Hello FIXORA! I want to book a repair service.\n"+
+ "Name: "+name+"\n"+
+ "Customer Mobile: "+mobile+"\n"+
+ "Service: "+service+"\n"+
+ "Address: "+address+"\n"+
+ "Problem: "+problem;
+
+ window.open(
+  "https://wa.me/917900728170?text="+encodeURIComponent(message),
+  "_blank"
+ );
+});
+</script>
+
+</body>
+</html>
