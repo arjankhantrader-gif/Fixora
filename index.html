@@ -17,7 +17,10 @@
   --muted:#b9c3d3;
 }
 
-* { box-sizing:border-box; scroll-behavior:smooth; }
+* {
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
 
 body {
   margin:0;
@@ -26,7 +29,10 @@ body {
   font-family:Arial,sans-serif;
 }
 
-a { color:inherit; text-decoration:none; }
+a {
+  color:inherit;
+  text-decoration:none;
+}
 
 .container {
   width:min(1150px,92%);
@@ -60,12 +66,23 @@ header {
 
 .nav-links {
   display:flex;
-  gap:22px;
+  gap:18px;
   align-items:center;
   font-size:14px;
 }
 
-.nav-links a:hover { color:var(--gold); }
+.nav-links a:hover {
+  color:var(--gold);
+}
+
+.nav-links .my-booking-link {
+  background:var(--gold);
+  color:var(--navy);
+  padding:10px 13px;
+  border-radius:6px;
+  font-weight:bold;
+  white-space:nowrap;
+}
 
 .btn {
   display:inline-block;
@@ -108,7 +125,9 @@ header {
   margin:20px 0;
 }
 
-.hero h1 span { color:var(--gold); }
+.hero h1 span {
+  color:var(--gold);
+}
 
 .hero p {
   color:var(--muted);
@@ -133,7 +152,9 @@ header {
   margin-top:28px;
 }
 
-section { padding:75px 0; }
+section {
+  padding:75px 0;
+}
 
 .section-heading {
   text-align:center;
@@ -147,7 +168,9 @@ section { padding:75px 0; }
   margin-bottom:12px;
 }
 
-.section-heading p { color:var(--muted); }
+.section-heading p {
+  color:var(--muted);
+}
 
 .services {
   display:grid;
@@ -175,7 +198,9 @@ section { padding:75px 0; }
   display:block;
 }
 
-.service-content { padding:23px; }
+.service-content {
+  padding:23px;
+}
 
 .service-content h3 {
   color:var(--gold);
@@ -193,7 +218,9 @@ section { padding:75px 0; }
   font-weight:bold;
 }
 
-.why { background:#101f39; }
+.why {
+  background:#101f39;
+}
 
 .features {
   display:grid;
@@ -214,7 +241,9 @@ section { padding:75px 0; }
   margin-bottom:12px;
 }
 
-.feature h3 { color:var(--gold); }
+.feature h3 {
+  color:var(--gold);
+}
 
 .feature p {
   color:var(--muted);
@@ -285,7 +314,9 @@ section { padding:75px 0; }
   font-size:22px;
 }
 
-.review-card h3 { color:var(--gold); }
+.review-card h3 {
+  color:var(--gold);
+}
 
 .review-card p {
   color:var(--muted);
@@ -318,7 +349,9 @@ section { padding:75px 0; }
   font-size:35px;
 }
 
-.contact p { color:var(--muted); }
+.contact p {
+  color:var(--muted);
+}
 
 footer {
   text-align:center;
@@ -342,21 +375,70 @@ footer {
 }
 
 @media(max-width:800px) {
-  .nav-links { gap:12px; font-size:12px; }
-  .hero { grid-template-columns:1fr; }
-  .hero-image { height:300px; }
-  .services,.features,.reviews { grid-template-columns:1fr; }
-  .gallery { grid-template-columns:repeat(2,1fr); }
+  .nav-links {
+    gap:12px;
+    font-size:12px;
+  }
+
+  .hero {
+    grid-template-columns:1fr;
+  }
+
+  .hero-image {
+    height:300px;
+  }
+
+  .services,
+  .features,
+  .reviews {
+    grid-template-columns:1fr;
+  }
+
+  .gallery {
+    grid-template-columns:repeat(2,1fr);
+  }
 }
 
 @media(max-width:480px) {
-  .nav { flex-wrap:wrap; padding:12px 0; }
-  .nav-links { width:100%; justify-content:space-between; }
-  .hero { padding-top:35px; }
-  .hero h1 { font-size:42px; }
-  .section-heading h2 { font-size:29px; }
-  .booking-box { padding:20px; }
-  .gallery img { height:150px; }
+  .nav {
+    flex-wrap:wrap;
+    padding:12px 0;
+  }
+
+  .nav-links {
+    width:100%;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px 8px;
+  }
+
+  .nav-links a {
+    font-size:11px;
+  }
+
+  .nav-links .my-booking-link {
+    padding:8px 9px;
+  }
+
+  .hero {
+    padding-top:35px;
+  }
+
+  .hero h1 {
+    font-size:42px;
+  }
+
+  .section-heading h2 {
+    font-size:29px;
+  }
+
+  .booking-box {
+    padding:20px;
+  }
+
+  .gallery img {
+    height:150px;
+  }
 }
 </style>
 </head>
@@ -365,29 +447,46 @@ footer {
 
 <header>
   <div class="container nav">
-    <a class="logo" href="#">FIXORA</a>
+
+    <a class="logo" href="index.html">FIXORA</a>
+
     <nav class="nav-links">
       <a href="#services">Services</a>
       <a href="#booking">Booking</a>
+
+      <a href="my-booking.html" class="my-booking-link">
+        My Booking
+      </a>
+
       <a href="#reviews">Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
+
   </div>
 </header>
 
 <main>
 
 <div class="container hero">
+
   <div>
     <div class="eyebrow">REPAIR. RESTORE. RELAX.</div>
-    <h1>Premium Home <span>Appliance</span> Repair</h1>
+
+    <h1>
+      Premium Home
+      <span>Appliance</span>
+      Repair
+    </h1>
+
     <p>
       Professional AC, refrigerator and washing machine
       repair services at your doorstep. Quality care for
       the appliances that make your home comfortable.
     </p>
+
     <div class="hero-actions">
       <a class="btn" href="#booking">Book a Service</a>
+
       <a class="btn btn-outline"
          href="https://wa.me/917900728170">
          WhatsApp Us
@@ -402,6 +501,7 @@ footer {
 
 <section id="services">
   <div class="container">
+
     <div class="section-heading">
       <div class="eyebrow">WHAT WE REPAIR</div>
       <h2>Our Premium Services</h2>
@@ -414,6 +514,7 @@ footer {
         <img
           src="https://images.unsplash.com/photo-1792799881226-e841c0f9c125?auto=format&fit=crop&w=1000&q=85"
           alt="AC repair and servicing">
+
         <div class="service-content">
           <h3>AC Repair</h3>
           <p>AC servicing, cooling problems, installation,
@@ -426,6 +527,7 @@ footer {
         <img
           src="https://www.cagrimerkez.com.tr/assets/images/buzdolabi-1.png"
           alt="Refrigerator repair technician">
+
         <div class="service-content">
           <h3>Refrigerator Repair</h3>
           <p>Fridge cooling issues, unusual sounds,
@@ -438,6 +540,7 @@ footer {
         <img
           src="https://images.unsplash.com/photo-1648627667032-d02d79b28066?auto=format&fit=crop&w=1000&q=85"
           alt="Washing machine repair and servicing">
+
         <div class="service-content">
           <h3>Washing Machine Repair</h3>
           <p>Washing machine repair, water leakage,
@@ -452,12 +555,14 @@ footer {
 
 <section class="why">
   <div class="container">
+
     <div class="section-heading">
       <div class="eyebrow">THE FIXORA PROMISE</div>
       <h2>Why Choose FIXORA?</h2>
     </div>
 
     <div class="features">
+
       <div class="feature">
         <div class="symbol">🛠️</div>
         <h3>Professional Repair</h3>
@@ -475,12 +580,14 @@ footer {
         <h3>Customer Support</h3>
         <p>Contact our team for booking and service updates.</p>
       </div>
+
     </div>
   </div>
 </section>
 
 <section class="booking-section" id="booking">
   <div class="container">
+
     <div class="section-heading">
       <div class="eyebrow">BOOK YOUR SERVICE</div>
       <h2>Get Your Appliance Repaired</h2>
@@ -488,6 +595,7 @@ footer {
     </div>
 
     <div class="booking-box">
+
       <form id="bookingForm">
 
         <label for="customerName">Full Name</label>
@@ -517,15 +625,18 @@ footer {
           required placeholder="Describe your appliance problem"></textarea>
 
         <button class="btn" type="submit">SUBMIT BOOKING</button>
+
         <p id="bookingMessage" role="status"></p>
 
       </form>
+
     </div>
   </div>
 </section>
 
 <section id="reviews">
   <div class="container">
+
     <div class="section-heading">
       <div class="eyebrow">CUSTOMER EXPERIENCES</div>
       <h2>What Our Customers Say</h2>
@@ -541,11 +652,13 @@ footer {
         Write a Review
       </a>
     </div>
+
   </div>
 </section>
 
 <section>
   <div class="container">
+
     <div class="section-heading">
       <div class="eyebrow">OUR WORK</div>
       <h2>Repair Gallery</h2>
@@ -553,6 +666,7 @@ footer {
     </div>
 
     <div class="gallery">
+
       <img
         src="https://images.unsplash.com/photo-1792799881226-e841c0f9c125?auto=format&fit=crop&w=1000&q=85"
         alt="AC servicing work" loading="lazy">
@@ -564,19 +678,25 @@ footer {
       <img
         src="https://images.unsplash.com/photo-1648627667032-d02d79b28066?auto=format&fit=crop&w=1000&q=85"
         alt="Washing machine servicing work" loading="lazy">
+
     </div>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div class="container">
+
     <div class="eyebrow">WE ARE HERE TO HELP</div>
     <h2>Need a Repair?</h2>
     <p>Contact FIXORA for your appliance repair requirements.</p>
+
     <p><strong>Call:</strong> 7900728170</p>
+
     <a class="btn" href="tel:7900728170">CALL FIXORA</a>
+
     <a class="btn btn-outline"
        href="https://wa.me/917900728170">WHATSAPP</a>
+
   </div>
 </section>
 
@@ -608,14 +728,17 @@ const homeReviews = document.getElementById("homeReviews");
 db.collection("reviews")
   .where("approved", "==", true)
   .onSnapshot((snapshot) => {
+
     homeReviews.replaceChildren();
 
     if (snapshot.empty) {
-      homeReviews.textContent = "Customer feedback will appear here.";
+      homeReviews.textContent =
+        "Customer feedback will appear here.";
       return;
     }
 
     snapshot.forEach((doc) => {
+
       const data = doc.data();
 
       const card = document.createElement("article");
@@ -623,6 +746,7 @@ db.collection("reviews")
 
       const stars = document.createElement("div");
       stars.className = "review-stars";
+
       stars.textContent = "★".repeat(
         Math.max(0, Math.min(5, Number(data.rating) || 0))
       );
@@ -635,10 +759,16 @@ db.collection("reviews")
 
       card.append(stars, name, review);
       homeReviews.appendChild(card);
+
     });
+
   }, (error) => {
+
     console.error("Review loading error:", error);
-    homeReviews.textContent = "Reviews are temporarily unavailable.";
+
+    homeReviews.textContent =
+      "Reviews are temporarily unavailable.";
+
   });
 </script>
 
