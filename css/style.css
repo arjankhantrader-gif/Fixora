@@ -180,3 +180,44 @@ footer {
   }
 }
 
+#bookingForm {
+  max-width: 650px;
+  margin: 30px auto;
+  text-align: left;
+}
+
+#bookingForm label {
+  display: block;
+  margin: 18px 0 7px;
+  font-weight: bold;
+  color: #101F36;
+}
+
+#bookingForm input,
+#bookingForm select,
+#bookingForm textarea {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #C5A46D;
+  border-radius: 7px;
+  font-size: 16px;
+  background: #fff;
+  margin-bottom: 12px;
+}
+
+#bookingForm textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+#bookingForm button {
+  cursor: pointer;
+  border: none;
+}
+
+#bookingMessage {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
